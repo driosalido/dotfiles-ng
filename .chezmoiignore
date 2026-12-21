@@ -11,3 +11,6 @@ LICENSE
 .config/gh/hosts.yml
 # Repository docs
 docs/
+
+# Repo tests
+tests/

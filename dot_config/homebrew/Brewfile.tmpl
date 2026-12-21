@@ -29,16 +29,19 @@ brew "eza"              # Better ls with colors and icons
 brew "git-delta"        # Better git diff (delta)
 brew "htop"             # Better top
 brew "ncdu"             # NCurses disk usage
+brew "tree"             # Directory tree
+brew "watch"            # Re-run a command periodically
 
 # Development tools
 brew "neovim"           # Modern vim
 brew "tmux"             # Terminal multiplexer
 brew "fzf"              # Fuzzy finder - still the best!
-brew "peco"             # Simplistic interactive filtering tool
 brew "direnv"           # Directory-specific environment variables
-brew "shellcheck"       # Shell script linter
 brew "zoxide"           # Smarter cd command (autojump replacement)
 brew "fnm"              # Fast Node version manager (replaces nvm)
+brew "uv"               # Python versions, venvs and tools
+brew "lazygit"          # Git TUI
+brew "gitleaks"         # Secret scanner (run before pushing this public repo)
 
 # Zsh: prompt + plugins (no framework)
 brew "starship"                 # Cross-shell prompt
@@ -67,10 +70,6 @@ brew "imagemagick"      # Image manipulation
 brew "bitwarden-cli"
 {{- end }}
 
-# Cloud tools
-# Google Cloud SDK - now installed via cask
-cask "gcloud-cli"       # Google Cloud CLI (gcloud command)
-
 # Platform-specific tools
 {{- if .is_macos }}
 # macOS specific tools
@@ -78,6 +77,7 @@ cask "font-meslo-lg-nerd-font"  # Nerd Font icons for the Starship prompt
 cask "font-fira-code-nerd-font"
 brew "mas"              # Mac App Store CLI
 brew "duti"             # Set default applications for file types
+cask "gcloud-cli"       # Google Cloud CLI (gcloud command)
 
 # Casks (GUI applications)
 {{- if .is_personal }}
@@ -95,11 +95,6 @@ cask "maccy"             # Clipboard manager
 cask "slack"             # Team communication
 {{- end }}
 
-{{- if .is_corporate }}
-cask "slack"
-cask "zoom"
-cask "microsoft-teams"
-{{- end }}
 {{- end }}
 
 {{- if .is_linux }}
