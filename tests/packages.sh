@@ -1,0 +1,28 @@
+#!/bin/bash
+# Paquetes declarados en .chezmoidata/packages.yaml; las plantillas solo los recorren.
+cd "${1:-.}"; fail=0; t=$(mktemp -d)
+[ -f .chezmoidata/packages.yaml ] || { echo "FAIL falta .chezmoidata/packages.yaml"; exit 1; }
+grep -qE '^(brew|cask) "' dot_config/homebrew/Brewfile.tmpl && { echo "FAIL Brewfile.tmpl con paquetes escritos a mano"; fail=1; }
+grep -qE 'dnf install -y [a-zA-Z]' run_onchange_install-packages-fedora.sh.tmpl && { echo "FAIL script de Fedora con paquetes escritos a mano"; fail=1; }
+for prof in personal work; do
+  ip=$([ $prof = personal ] && echo true || echo false); iw=$([ $prof = work ] && echo true || echo false)
+  for os in mac linux; do
+    m=$([ $os = mac ] && echo true || echo false); l=$([ $os = linux ] && echo true || echo false)
+    d="{\"profile\":\"$prof\",\"is_personal\":$ip,\"is_work\":$iw,\"is_macos\":$m,\"is_linux\":$l}"
+    chezmoi execute-template --override-data "$d" < dot_config/homebrew/Brewfile.tmpl > "$t/B" || { echo "FAIL render Brewfile $prof/$os"; fail=1; }
+    chezmoi execute-template --override-data "$d" < run_onchange_install-packages-fedora.sh.tmpl > "$t/F" || { echo "FAIL render Fedora $prof/$os"; fail=1; }
+    bash -n "$t/F" || { echo "FAIL sintaxis Fedora $prof/$os"; fail=1; }
+    if [ $os = mac ]; then
+      grep -q '^brew "git"' "$t/B" || { echo "FAIL Brewfile mac sin base ($prof)"; fail=1; }
+      brew bundle list --file="$t/B" --all > /dev/null 2>&1 || { echo "FAIL brew bundle no entiende el Brewfile ($prof)"; fail=1; }
+      grep -q 'dnf install' "$t/F" && { echo "FAIL dnf en macOS ($prof)"; fail=1; }
+    else
+      grep -qE '^(brew|cask) ' "$t/B" && { echo "FAIL Brewfile con paquetes en Linux ($prof)"; fail=1; }
+      grep -q 'fd-find' "$t/F" || { echo "FAIL Fedora sin base ($prof)"; fail=1; }
+    fi
+    pers=$(grep -cE 'yt-dlp' "$t/B" "$t/F" | awk -F: '{s+=$2} END{print s}')
+    if [ $prof = work ]; then [ "$pers" = 0 ] || { echo "FAIL paquetes personales en work/$os"; fail=1; }
+    else [ "$pers" -ge 1 ] || { echo "FAIL faltan paquetes personales en personal/$os"; fail=1; }; fi
+  done
+done
+[ $fail = 0 ] && echo PASS; exit $fail

@@ -49,7 +49,7 @@ chezmoi init --apply driosalido/dotfiles-ng
 
 First run will:
 1. 🍺 **Install Homebrew** (if not present) for package management
-2. 📦 **Install packages** from the Brewfile: git, gh, fzf, zoxide, ripgrep, fd, bat, eza, delta, htop, neovim, tmux, direnv, fnm, bitwarden-cli, gcloud and more (on Fedora, packages come from `dnf`)
+2. 📦 **Install packages** declared in `.chezmoidata/packages.yaml` (base + profile layer): git, gh, fzf, zoxide, ripgrep, fd, bat, eza, delta, htop, neovim, tmux, direnv, fnm, bitwarden-cli, gcloud and more (on Fedora, packages come from `dnf`)
 3. 🔤 **Install MesloLGS Nerd Font** for prompt icons and symbols
 4. 🏠 **Configure shell environment**:
    - Starship prompt (two lines, transient prompt, git/kube/gcloud context)

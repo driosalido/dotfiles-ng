@@ -1,0 +1,83 @@
+# Packages for every machine, one entry per tool.
+#   brew / cask: Homebrew name (macOS)   dnf: Fedora name
+#   dnf_optional: true  → a missing dnf package only warns
+# Layers: base (every profile), personal (profile = personal).
+# The work layer comes from the private repo, not from here.
+packages:
+  base:
+    # GNU tools (macOS ships old BSD versions)
+    - {brew: coreutils}
+    - {brew: findutils}
+    - {brew: gnu-sed}
+    - {brew: gawk}
+    - {brew: grep}
+    # Essentials
+    - {brew: chezmoi, note: Dotfiles manager}
+    - {brew: curl, dnf: curl}
+    - {brew: wget, dnf: wget}
+    - {brew: git, dnf: git}
+    - {brew: gh, dnf: gh, note: GitHub CLI}
+    - {brew: jq, dnf: jq}
+    - {brew: yq, dnf: yq}
+    # Modern replacements
+    - {brew: ripgrep, dnf: ripgrep}
+    - {brew: fd, dnf: fd-find}
+    - {brew: bat, dnf: bat}
+    - {brew: eza, dnf: eza}
+    - {brew: git-delta, dnf: git-delta}
+    - {brew: htop, dnf: htop}
+    - {brew: ncdu, dnf: ncdu}
+    - {brew: tree}
+    - {brew: watch}
+    # Development
+    - {brew: neovim, dnf: neovim}
+    - {brew: tmux, dnf: tmux}
+    - {brew: fzf, dnf: fzf}
+    - {brew: direnv, dnf: direnv}
+    - {brew: zoxide, dnf: zoxide}
+    - {brew: fnm, note: Node versions (switches on cd)}
+    - {brew: uv, note: Python versions, venvs and tools}
+    - {brew: lazygit}
+    - {brew: gitleaks, note: Secret scanner (run before pushing this public repo)}
+    - {dnf: wl-clipboard, note: Clipboard for nvim/fzf on Wayland}
+    - {dnf: nodejs-npm, note: Builds nvim markdown-preview}
+    - {dnf: gcc}
+    - {dnf: make}
+    - {dnf: kubernetes-client}
+    # Zsh: prompt and plugins (no framework)
+    - {brew: starship, dnf: starship, dnf_optional: true, note: "Fedora: dnf copr enable atim/starship"}
+    - {brew: zsh-autosuggestions, dnf: zsh-autosuggestions}
+    - {brew: zsh-syntax-highlighting, dnf: zsh-syntax-highlighting}
+    - {brew: zsh-completions}
+    - {brew: fzf-tab, note: "Fedora: chezmoi external"}
+    - {brew: atuin, dnf: atuin, dnf_optional: true, note: Shell history (Ctrl-R)}
+    - {brew: difftastic, dnf: difftastic, dnf_optional: true, note: git dft}
+    - {brew: git-absorb, dnf: git-absorb, dnf_optional: true}
+    - {brew: yazi, note: File manager (y)}
+    - {brew: tlrc, dnf: tldr, dnf_optional: true, note: tldr pages}
+    # Secrets: Bitwarden CLI; local cache in the macOS Keychain
+    - {brew: bitwarden-cli}
+    # macOS only
+    - {cask: font-meslo-lg-nerd-font, note: Nerd Font for the Starship prompt}
+    - {cask: font-fira-code-nerd-font}
+    - {dnf: cascadia-code-nf-fonts}
+    - {brew: mas, note: Mac App Store CLI}
+    - {brew: duti, note: Default apps for file types}
+    - {cask: gcloud-cli}
+
+  personal:
+    - {brew: yt-dlp, dnf: yt-dlp}
+    - {brew: ffmpeg, dnf: ffmpeg}
+    - {brew: imagemagick, dnf: ImageMagick}
+    - {cask: visual-studio-code}
+    - {cask: orbstack, note: Docker and Linux VMs}
+    - {cask: firefox}
+    - {cask: spotify}
+    - {cask: discord}
+    - {cask: rectangle, note: Window management}
+    - {cask: chatgpt}
+    - {cask: resilio-sync}
+    - {cask: brave-browser}
+    - {cask: tailscale-app}
+    - {cask: maccy, note: Clipboard manager}
+    - {cask: slack}
