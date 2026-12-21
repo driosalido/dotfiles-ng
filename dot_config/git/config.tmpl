@@ -47,6 +47,15 @@
     # Delete local branches whose upstream is gone
     cleanup = "!git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
 
+# GitHub over HTTPS with gh's login (what `gh auth setup-git` would add; managed here so
+# chezmoi and gh do not fight over this file). Needs `gh auth login` once per machine.
+[credential "https://github.com"]
+    helper =
+    helper = !{{ if .is_macos }}/opt/homebrew/bin/gh{{ else }}/usr/bin/gh{{ end }} auth git-credential
+[credential "https://gist.github.com"]
+    helper =
+    helper = !{{ if .is_macos }}/opt/homebrew/bin/gh{{ else }}/usr/bin/gh{{ end }} auth git-credential
+
 # Per-machine overrides (not managed; optional). Last, so it wins.
 [include]
     path = ~/.config/git/config.local

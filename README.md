@@ -71,7 +71,8 @@ First run will:
 4. **Orca** (manual): download the latest macOS zip from its GitHub releases (`stablyai/orca`) and move `Orca.app` to `/Applications`; it updates itself. Do not use the `orca` Homebrew cask, which is an unrelated app.
 5. **AI agents** (optional): install Claude Code with its native installer
    (`curl -fsSL https://claude.ai/install.sh | bash`, it updates itself) and open it once,
-   then `gh auth login` and clone your agents config repo; its `sync` reads this machine's
+   then `gh auth login` (no `gh auth setup-git`: the git config already uses gh for GitHub)
+   and clone your agents config repo; its `sync` reads this machine's
    profile (`personal` / `work` / `mixed`) to decide which skills go where.
 6. **Secrets** (optional): `bw login` and `secrets sync` (see [Secrets](#secrets))
 

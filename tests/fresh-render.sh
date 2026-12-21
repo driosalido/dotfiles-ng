@@ -13,6 +13,9 @@ grep -q 'work_email' <<<"$p" && { echo "FAIL personal pide email de trabajo"; fa
 g=$(PATH=/usr/bin:/bin "$cz" execute-template < dot_config/git/config.tmpl)
 grep -q 'editor = nvim' <<<"$g" || { echo "FAIL git editor"; fail=1; }
 grep -q 'pager = delta' <<<"$g" || { echo "FAIL git sin delta"; fail=1; }
+grep -A2 '^\[credential "https://github.com"\]' <<<"$g" | grep -q 'helper = !/opt/homebrew/bin/gh auth git-credential' || { echo "FAIL git sin el helper de gh para GitHub"; fail=1; }
+gl=$(PATH=/usr/bin:/bin "$cz" execute-template --override-data '{"is_macos":false,"is_linux":true}' < dot_config/git/config.tmpl)
+grep -q 'helper = !/usr/bin/gh auth git-credential' <<<"$gl" || { echo "FAIL helper de gh en Linux"; fail=1; }
 tail -3 <<<"$g" | grep -q 'path = ~/.config/git/config.local' || { echo "FAIL falta include de config.local al final"; fail=1; }
 k=$(PATH=/usr/bin:/bin "$cz" execute-template < dot_config/zsh/ui/kubectl.zsh.tmpl)
 [ "$(wc -c <<<"$k")" -gt 1000 ] || { echo "FAIL kubectl.zsh vacío sin kubectl"; fail=1; }
