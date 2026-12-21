@@ -59,7 +59,8 @@ First run will:
    - Advanced autocompletion with menus and colors
    - FZF integration for fuzzy searching
 5. ⚙️ **Configure development tools**: Git config and global gitignore, gh, neovim, direnv
-6. 🍏 **Apply macOS settings** (Finder and system defaults, `run_once_macos-settings.sh`)
+6. 🤖 **Install Claude Code** with its native installer (auto-updates), macOS and Linux
+7. 🍏 **Apply macOS settings** (Finder and system defaults, `run_once_macos-settings.sh`)
 
 ## Post-Installation
 
@@ -68,7 +69,8 @@ First run will:
 3. **Customize the prompt** in `~/.config/starship.toml` (managed as `dot_config/starship.toml.tmpl`).
    Machine-local kube context rules (e.g. work clusters) go in the unmanaged
    `~/.config/starship/contexts.local.toml`, included on `chezmoi apply`
-4. **Secrets** (optional): `bw login` and `secrets sync` (see [Secrets](#secrets))
+4. **Orca** (manual): download the latest macOS zip from its GitHub releases (`stablyai/orca`) and move `Orca.app` to `/Applications`; it updates itself. Do not use the `orca` Homebrew cask, which is an unrelated app.
+5. **Secrets** (optional): `bw login` and `secrets sync` (see [Secrets](#secrets))
 
 ## Customization
 

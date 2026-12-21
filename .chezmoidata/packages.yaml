@@ -31,7 +31,6 @@ packages:
     - {brew: watch}
     # Development
     - {brew: neovim, dnf: neovim}
-    - {brew: tmux, dnf: tmux}
     - {brew: fzf, dnf: fzf}
     - {brew: direnv, dnf: direnv}
     - {brew: zoxide, dnf: zoxide}
@@ -43,7 +42,7 @@ packages:
     - {dnf: nodejs-npm, note: Builds nvim markdown-preview}
     - {dnf: gcc}
     - {dnf: make}
-    - {dnf: kubernetes-client, dnf_optional: true, note: "newer Fedora uses versioned kubernetesX.Y-client"}
+    - {brew: kubernetes-cli, dnf: kubernetes-client, dnf_optional: true, note: "Fedora: name varies (kubernetesX.Y-client)"}
     # Zsh: prompt and plugins (no framework)
     - {brew: starship, dnf: starship, dnf_optional: true, note: "Fedora: dnf copr enable atim/starship"}
     - {brew: zsh-autosuggestions, dnf: zsh-autosuggestions}
@@ -64,19 +63,20 @@ packages:
     - {brew: mas, note: Mac App Store CLI}
     - {brew: duti, note: Default apps for file types}
 
+    # Apps on every Mac
+    - {cask: orbstack, note: Docker and Linux VMs}
+    - {cask: tailscale-app}
+    - {cask: google-chrome}
+    - {cask: brave-browser}
   personal:
     - {brew: yt-dlp, dnf: yt-dlp}
     - {brew: ffmpeg, dnf: ffmpeg-free, note: "full ffmpeg needs RPM Fusion"}
     - {brew: imagemagick, dnf: ImageMagick}
     - {cask: visual-studio-code}
-    - {cask: orbstack, note: Docker and Linux VMs}
     - {cask: firefox}
     - {cask: spotify}
     - {cask: discord}
     - {cask: rectangle, note: Window management}
     - {cask: chatgpt}
     - {cask: resilio-sync}
-    - {cask: brave-browser}
-    - {cask: tailscale-app}
     - {cask: maccy, note: Clipboard manager}
-    - {cask: slack}
