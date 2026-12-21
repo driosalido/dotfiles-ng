@@ -82,7 +82,8 @@ Without a terminal (scripts, CI), answer the prompt on the command line:
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice "Machine profile=work" driosalido/dotfiles-ng
 ```
 
-To change the profile later: `chezmoi init --promptChoice "Machine profile=personal"`, then `chezmoi apply`.
+To change the profile later, edit `profile` in the machine config (`chezmoi edit-config`;
+the prompt is only asked once), then run `chezmoi init` and `chezmoi apply`.
 
 ## Shell Layout
 
