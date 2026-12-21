@@ -5,16 +5,9 @@
 # Only personal lives here: work machines get their extra packages from a separate layer.
 packages:
   base:
-    # GNU tools (macOS ships old BSD versions)
-    - {brew: coreutils}
-    - {brew: findutils}
-    - {brew: gnu-sed}
-    - {brew: gawk}
-    - {brew: grep}
     # Essentials
     - {brew: chezmoi, note: Dotfiles manager}
     - {brew: curl, dnf: curl}
-    - {brew: wget, dnf: wget}
     - {brew: git, dnf: git}
     - {brew: gh, dnf: gh, note: GitHub CLI}
     - {brew: jq, dnf: jq}
@@ -58,9 +51,7 @@ packages:
     - {brew: bitwarden-cli}
     # macOS only
     - {cask: font-meslo-lg-nerd-font, note: Nerd Font for the Starship prompt}
-    - {cask: font-fira-code-nerd-font}
     - {dnf: cascadia-code-nf-fonts}
-    - {brew: mas, note: Mac App Store CLI}
 
     # Apps on every Mac
     - {cask: orbstack, note: Docker and Linux VMs}
@@ -73,7 +64,6 @@ packages:
     - {brew: imagemagick, dnf: ImageMagick}
     - {cask: visual-studio-code}
     - {cask: firefox}
-    - {cask: spotify}
     - {cask: discord}
     - {cask: rectangle, note: Window management}
     - {cask: chatgpt}

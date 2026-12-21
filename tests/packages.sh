@@ -36,6 +36,9 @@ for prof in personal work; do
   grep -qE '^(brew "tmux"|cask "slack"|cask "claude-code"|cask "orca")' <<<"$b" && { echo "FAIL tmux/slack/claude-code/orca en el Brewfile ($prof)"; fail=1; }
 done
 grep -qwE "tmux|duti" .chezmoidata/packages.yaml && { echo "FAIL tmux/duti sigue en los datos"; fail=1; }
+# Retirados en la auditoría de paquetes
+for x in coreutils findutils gnu-sed gawk grep wget font-fira-code-nerd-font mas spotify; do
+  grep -qE "(brew|cask): $x[},]" .chezmoidata/packages.yaml && { echo "FAIL sigue $x"; fail=1; }; done
 # gcloud solo en la capa de trabajo
 grep -q gcloud .chezmoidata/packages.yaml && { echo "FAIL gcloud en los paquetes públicos"; fail=1; }
 [ -e dot_config/zsh/ui/gcloud.zsh.tmpl ] && { echo "FAIL módulo gcloud en el repo público"; fail=1; }
