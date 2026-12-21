@@ -1,0 +1,8 @@
+#!/bin/bash
+# Install this repo's own pre-push hook (blocks personal/work words and secrets).
+# pre-push hash: {{ include "scripts/pre-push" | sha256sum }}
+set -e
+hooks="{{ .chezmoi.sourceDir }}/.git/hooks"
+[ -d "$hooks" ] || exit 0
+cp "{{ .chezmoi.sourceDir }}/scripts/pre-push" "$hooks/pre-push"
+chmod +x "$hooks/pre-push"

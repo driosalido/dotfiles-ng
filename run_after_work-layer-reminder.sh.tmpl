@@ -1,0 +1,9 @@
+#!/bin/bash
+# Work machines: remind to apply the private layer until it exists (see README).
+{{- if .is_work }}
+if [ ! -f "$HOME/.config/chezmoi-work/chezmoi.toml" ]; then
+    echo "⚠ Work profile: the private layer (dotfiles-private) is not applied yet."
+    echo "  Follow the bootstrap steps in that repository's README."
+fi
+{{- end }}
+exit 0

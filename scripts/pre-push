@@ -1,0 +1,26 @@
+#!/bin/bash
+# pre-push for this PUBLIC repo (installed into .git/hooks by chezmoi): block anything
+# personal or work-related. Blocklist: words separated by "|", from DOTFILES_BLOCKLIST
+# or the macOS Keychain item "dotfiles-blocklist":
+#   security add-generic-password -U -s dotfiles-blocklist -a "$USER" -w 'word1|word2'
+set -u
+zero=0000000000000000000000000000000000000000
+block=${DOTFILES_BLOCKLIST:-$(security find-generic-password -s dotfiles-blocklist -w 2>/dev/null)}
+if [ -z "$block" ]; then
+    echo "✗ pre-push: no blocklist (Keychain item dotfiles-blocklist). Refusing to push." >&2
+    exit 1
+fi
+status=0
+while read -r _lref lsha _rref rsha; do
+    [ "$lsha" = "$zero" ] && continue                       # branch deletion
+    if [ "$rsha" = "$zero" ]; then range=$lsha; else range="$rsha..$lsha"; fi
+    if git log -p "$range" | grep -qiE -- "$block"; then
+        echo "✗ pre-push: a blocked word appears in $range" >&2; status=1
+    fi
+    if command -v gitleaks >/dev/null 2>&1; then
+        gitleaks git . --log-opts="$range" --no-banner --redact >&2 || { echo "✗ pre-push: gitleaks found secrets" >&2; status=1; }
+    else
+        echo "✗ pre-push: gitleaks not installed" >&2; status=1
+    fi
+done
+exit $status
