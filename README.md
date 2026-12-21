@@ -10,8 +10,7 @@ Personal dotfiles configuration managed with [chezmoi](https://chezmoi.io/). Cro
 - 🎨 **Modern shell**: Modular zsh without a framework: Starship prompt, fzf-tab, autosuggestions, syntax highlighting
 - ⚡ **Fast startup**: ~0.1s (cached completions and Starship init, no framework)
 - 🛠 **Modern CLI tools**: fzf, zoxide, ripgrep, fd, bat, eza, delta, direnv, atuin
-- 🐈 **One theme everywhere**: Catppuccin Mocha in Ghostty, Orca, Starship, fzf, bat, delta, eza, k9s, lazygit, atuin and yazi
-- 👻 **Ghostty config**: Nerd Font, splits, drop-down quick terminal (`Ctrl+\``)
+- 🐈 **One theme everywhere**: Catppuccin Mocha in Orca, Starship, fzf, bat, delta, eza, k9s, lazygit, atuin and yazi
 - 🟢 **Node.js via fnm**: auto-switches version on `cd` (`.nvmrc` / `.node-version`)
 - 🔧 **Package management**: Automatic Homebrew installation with curated package list
 - 🔒 **Secrets**: Bitwarden + macOS Keychain + direnv, no plain-text secrets in `.envrc` files

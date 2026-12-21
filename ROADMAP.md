@@ -94,10 +94,6 @@ Planned features for this chezmoi-based dotfiles setup.
   - Workspace configurations
 
 ### Terminal & Tools
-- [ ] **Terminal Emulator Config**
-  - Ghostty / Alacritty configuration
-  - iTerm2 preferences (macOS)
-
 - [ ] **Additional CLI Tools**
   - lazygit, bottom, broot, dust, glow
   - Advanced tool configurations

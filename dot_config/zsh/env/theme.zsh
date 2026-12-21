@@ -1,4 +1,4 @@
-# Catppuccin Mocha everywhere (Ghostty, Starship, fzf, bat, delta, eza, k9s, lazygit, atuin, yazi).
+# Catppuccin Mocha everywhere (Orca, Starship, fzf, bat, delta, eza, k9s, lazygit, atuin, yazi).
 
 # bat: fixed Mocha (auto dark/light detection fails when bat isn't on a tty, e.g. as MANPAGER).
 # delta: syntax-theme in the git config.
