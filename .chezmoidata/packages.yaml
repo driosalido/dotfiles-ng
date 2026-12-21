@@ -1,9 +1,10 @@
 # Packages for every machine, one entry per tool.
 #   brew / cask: Homebrew name (macOS)   dnf: Fedora name
 #   dnf_optional: true  → a missing dnf package only warns
-# Rule: only tools this configuration sets up or calls. Apps and anything without config
-# here are installed by hand. Layers: base + the layer named like the profile, if any
-# (none today; work packages come from a separate layer).
+# Rule: command-line tools are welcome (Claude Code uses them too). GUI apps only when this
+# repo configures them; the rest are installed by hand.
+# Layers: base + the layer named like the profile (personal); work packages come from a
+# separate layer.
 packages:
   base:
     # Essentials
@@ -11,6 +12,7 @@ packages:
     - {brew: git, dnf: git}
     - {brew: gh, dnf: gh, note: GitHub CLI}
     - {brew: jq, dnf: jq}
+    - {brew: yq, dnf: yq}
     # Modern replacements
     - {brew: ripgrep, dnf: ripgrep}
     - {brew: fd, dnf: fd-find}
@@ -45,4 +47,6 @@ packages:
     # macOS only
     - {cask: font-meslo-lg-nerd-font, note: Nerd Font for the Starship prompt}
     - {dnf: cascadia-code-nf-fonts}
-
+  personal:
+    - {brew: yt-dlp, dnf: yt-dlp}
+    - {brew: ffmpeg, dnf: ffmpeg-free, note: "full ffmpeg needs RPM Fusion"}
