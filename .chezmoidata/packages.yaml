@@ -23,6 +23,7 @@ packages:
     - {brew: watch, note: "Fedora: part of procps-ng"}
     - {brew: imagemagick, dnf: ImageMagick, note: Resize/convert images (handy for Claude Code)}
     - {brew: shellcheck, dnf: ShellCheck, note: Lint shell scripts}
+    - {brew: rtk, note: "Token-saving CLI proxy for Claude Code (rtk init -g sets up its hook)"}
     # Development
     - {brew: neovim, dnf: neovim}
     - {brew: fzf, dnf: fzf}
