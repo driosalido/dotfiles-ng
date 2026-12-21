@@ -1,6 +1,5 @@
 # Zoxide Configuration - Smarter cd command
 
-{{- if .has_brew }}
 # Initialize zoxide if available
 if command -v zoxide &> /dev/null; then
     eval "$(zoxide init zsh)"
@@ -61,11 +60,3 @@ else
     # Note: Install zoxide with 'brew install zoxide' for smarter directory jumping
 fi
 
-# For users migrating from autojump
-{{- if not .has_brew }}
-if command -v autojump &> /dev/null; then
-    [[ -s $(brew --prefix)/etc/profile.d/autojump.sh ]] && . $(brew --prefix)/etc/profile.d/autojump.sh
-    # Note: Consider switching to zoxide for better performance
-fi
-{{- end }}
-{{- end }}

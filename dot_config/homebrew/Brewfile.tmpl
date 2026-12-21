@@ -97,6 +97,6 @@ cask "slack"             # Team communication
 
 {{- if .is_linux }}
 # Linux package installs are handled by run_onchange_install-packages-fedora.sh.tmpl
-# via dnf. The Brewfile only runs when has_brew=true (Linuxbrew). Intentionally
+# via dnf. The Brewfile is only used on macOS. Intentionally
 # kept narrow to avoid the cask-on-Linuxbrew problem.
 {{- end }}
