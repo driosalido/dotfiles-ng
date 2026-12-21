@@ -1,2 +1,2 @@
-# User tools (uv tools, Claude Code, chezmoi-work…)
+# User tools (uv tools, Claude Code, chezmoi-private…)
 export PATH="$HOME/.local/bin:$PATH"

@@ -14,7 +14,7 @@ docs/
 # Repo tests
 tests/
 scripts/
-# Private-layer reminder: only on work/mixed machines while that layer is missing
-{{- if or (not .uses_work) (stat (joinPath .chezmoi.homeDir ".config/chezmoi-work/chezmoi.toml")) }}
-work-layer-reminder.sh
+# Private-layer reminder: on any machine while that layer is missing
+{{- if stat (joinPath .chezmoi.homeDir ".config/chezmoi-private/chezmoi.toml") }}
+private-layer-reminder.sh
 {{- end }}

@@ -83,9 +83,13 @@ chezmoi config:
 
 | Profile | For | Git email | Private layer |
 |---|---|---|---|
-| `personal` | personal machine | personal | not used |
-| `work` | work-only machine | asked once (`Work git email`) | needed; each apply reminds you until it exists |
-| `mixed` | both worlds on one machine | personal | needed; each apply reminds you until it exists |
+| `personal` | personal machine | personal | its personal part |
+| `work` | work-only machine | asked once (`Work git email`) | its work part |
+| `mixed` | both worlds on one machine | personal | both parts |
+
+The private layer (a private repo, applied with its own chezmoi instance) holds what cannot be
+public: hosts, IPs, work rules. It reads the profile from this config; each apply reminds you
+while it is missing.
 
 Templates use `uses_personal` / `uses_work`. Other tools can read the profile too (e.g. an
 agents config sync). Per-machine git overrides: `~/.config/git/config.local` (not managed).
@@ -97,7 +101,7 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice "Machine pro
 ```
 
 To change the profile later, edit `profile` in the machine config (`chezmoi edit-config`;
-the prompt is only asked once), then run `chezmoi init` and `chezmoi apply`.
+the prompt is only asked once), then run `chezmoi init` and `chezmoi apply` (and `chezmoi-private init` for the private layer).
 
 ## Shell Layout
 
