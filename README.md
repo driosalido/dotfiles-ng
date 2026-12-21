@@ -49,7 +49,7 @@ chezmoi init --apply driosalido/dotfiles-ng
 
 First run will:
 1. 🍺 **Install Homebrew** (if not present) for package management
-2. 📦 **Install packages** declared in `.chezmoidata/packages.yaml` (base + profile layer): git, gh, fzf, zoxide, ripgrep, fd, bat, eza, delta, neovim, direnv, fnm, uv, starship, atuin, bitwarden-cli and a few apps (on Fedora, packages come from `dnf`)
+2. 📦 **Install packages** declared in `.chezmoidata/packages.yaml` (base + profile layer): git, gh, fzf, zoxide, ripgrep, fd, bat, eza, delta, neovim, direnv, fnm, uv, starship, atuin, bitwarden-cli (only tools this configuration uses) (on Fedora, packages come from `dnf`)
 3. 🔤 **Install MesloLGS Nerd Font** for prompt icons and symbols
 4. 🏠 **Configure shell environment**:
    - Starship prompt (two lines, transient prompt, git/kube/gcloud context)
@@ -59,8 +59,7 @@ First run will:
    - Advanced autocompletion with menus and colors
    - FZF integration for fuzzy searching
 5. ⚙️ **Configure development tools**: Git config and global gitignore, gh, neovim, direnv
-6. 🤖 **Install Claude Code** with its native installer (auto-updates), macOS and Linux
-7. 🍏 **Apply macOS settings** (Finder and system defaults, `run_once_macos-settings.sh`)
+6. 🍏 **Apply macOS settings** (Finder and system defaults, `run_once_macos-settings.sh`)
 
 ## Post-Installation
 
