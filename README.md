@@ -73,14 +73,22 @@ First run will:
 
 ## Customization
 
-`chezmoi init` asks once for the **machine profile** (`personal` or `work`) and keeps the
-answer in this machine's chezmoi config. Packages and settings follow it.
-- **Email**: from `GIT_AUTHOR_EMAIL`, else the default in `.chezmoi.toml.tmpl`
+`chezmoi init` asks once for the **machine profile** and keeps the answer in this machine's
+chezmoi config:
+
+| Profile | For | Git email | Private layer |
+|---|---|---|---|
+| `personal` | personal machine | personal | not used |
+| `work` | work-only machine | asked once (`Work git email`) | needed; each apply reminds you until it exists |
+| `mixed` | both worlds on one machine | personal | needed; each apply reminds you until it exists |
+
+Templates use `uses_personal` / `uses_work`. Other tools can read the profile too (e.g. an
+agents config sync). Per-machine git overrides: `~/.config/git/config.local` (not managed).
 - **Secrets**: Bitwarden CLI + macOS Keychain, always installed
 
 Without a terminal (scripts, CI), answer the prompt on the command line:
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice "Machine profile=work" driosalido/dotfiles-ng
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice "Machine profile=work" --promptString "Work git email=you@example.com" driosalido/dotfiles-ng
 ```
 
 To change the profile later, edit `profile` in the machine config (`chezmoi edit-config`;

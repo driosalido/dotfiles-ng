@@ -1,4 +1,4 @@
-{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work") "personal" -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work" "mixed") "personal" -}}
 {{- $email := "driosalido@gmail.com" -}}
 {{- if eq $profile "work" -}}
 {{-   $email = promptStringOnce . "work_email" "Work git email" -}}
@@ -14,8 +14,9 @@
     # Machine profile, asked once by `chezmoi init` and kept in this machine's config.
     # Without a TTY: chezmoi init --promptChoice "Machine profile=work"
     profile = {{ $profile | quote }}
-    is_personal = {{ eq $profile "personal" }}
-    is_work = {{ eq $profile "work" }}
+    # personal | work | mixed (both worlds on one machine, e.g. the Mac Studio)
+    uses_personal = {{ ne $profile "work" }}
+    uses_work = {{ ne $profile "personal" }}
     
     # Platform detection
     is_macos = {{ if eq .chezmoi.os "darwin" }}true{{ else }}false{{ end }}
