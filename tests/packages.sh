@@ -29,7 +29,7 @@ done
 bp=$(chezmoi execute-template --override-data '{"profile":"personal","is_macos":true,"is_linux":false}' < dot_config/homebrew/Brewfile.tmpl)
 bw=$(chezmoi execute-template --override-data '{"profile":"work","is_macos":true,"is_linux":false}' < dot_config/homebrew/Brewfile.tmpl)
 grep -q '^brew "kubernetes-cli"' <<<"$bw" || { echo "FAIL falta kubectl"; fail=1; }
-for x in yq imagemagick watch shellcheck; do grep -q "^brew \"$x\"" <<<"$bw" || { echo "FAIL falta $x"; fail=1; }; done
+for x in yq imagemagick watch shellcheck kubecolor; do grep -q "^brew \"$x\"" <<<"$bw" || { echo "FAIL falta $x"; fail=1; }; done
 [ "$bp" = "$bw" ] || { echo "FAIL el Brewfile difiere entre perfiles"; fail=1; }
 [ -n "$(grep '^cask' <<<"$bp$bw" | grep -v '^cask "font-')" ] && { echo "FAIL apps (cask) en el Brewfile público"; fail=1; }
 grep -qE '^cask "(orbstack|tailscale-app|google-chrome|brave-browser|slack|claude-code|orca)"' <<<"$bp" && { echo "FAIL apps sin configuración en el Brewfile"; fail=1; }

@@ -3,12 +3,11 @@
     email = {{ .email }}
 
 [core]
-    editor = {{ if lookPath "nvim" }}nvim{{ else }}vim{{ end }}
+    editor = nvim
     excludesfile = ~/.config/git/ignore
     # Global hooks; each one also runs the repository's own hook (see hooks/_chain)
     hooksPath = ~/.config/git/hooks
     autocrlf = input
-{{- if lookPath "delta" }}
     pager = delta
 
 [interactive]
@@ -20,7 +19,6 @@
 
 [merge]
     conflictStyle = zdiff3
-{{- end }}
 
 [init]
     defaultBranch = main
@@ -46,6 +44,9 @@
     ci = commit
     unstage = reset HEAD --
     last = log -1 HEAD
-    visual = !gitk
     # Delete local branches whose upstream is gone
     cleanup = "!git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
+
+# Per-machine overrides (not managed; optional). Last, so it wins.
+[include]
+    path = ~/.config/git/config.local

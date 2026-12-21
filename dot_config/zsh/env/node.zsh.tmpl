@@ -2,7 +2,7 @@
 {{- if .is_macos }}
 
 # LM Studio CLI (lms)
-export PATH="$PATH:$HOME/.lmstudio/bin"
+[[ -d $HOME/.lmstudio/bin ]] && path+=("$HOME/.lmstudio/bin")
 {{- end }}
 
 # fnm: Fast Node Manager. Auto-switches on cd using .nvmrc / .node-version

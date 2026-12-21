@@ -1,8 +1,15 @@
 {{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work") "personal" -}}
+{{- $email := "driosalido@gmail.com" -}}
+{{- if eq $profile "work" -}}
+{{-   $email = promptStringOnce . "work_email" "Work git email" -}}
+{{- end -}}
 [data]
     name = "David Riosalido"
-    # Auto-detect email from git config, fallback to prompt
-    email = "{{ or (env "GIT_AUTHOR_EMAIL") "driosalido@gmail.com" }}"
+    # Git email: personal by default; a work machine asks for it once (kept in local config)
+    email = {{ $email | quote }}
+{{- if eq $profile "work" }}
+    work_email = {{ $email | quote }}
+{{- end }}
     
     # Machine profile, asked once by `chezmoi init` and kept in this machine's config.
     # Without a TTY: chezmoi init --promptChoice "Machine profile=work"
@@ -20,24 +27,7 @@
     autoPush = false
 
 [diff]
-    {{- if lookPath "delta" }}
     command = "delta"
-    {{- else }}
-    command = "diff"
-    {{- end }}
 
 [edit]
-    {{- if lookPath "code" }}
-    command = "code"
-    args = ["--wait"]
-    {{- else if lookPath "nvim" }}
     command = "nvim"
-    {{- else }}
-    command = "nano"
-    {{- end }}
-
-[merge]
-    {{- if lookPath "code" }}
-    command = "code"
-    args = ["--wait", "--merge"]
-    {{- end }}

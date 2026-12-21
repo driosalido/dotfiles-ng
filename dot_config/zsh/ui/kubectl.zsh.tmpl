@@ -1,6 +1,5 @@
 # Kubernetes (kubectl) Configuration
 
-{{- if lookPath "kubectl" }}
 # Only configure kubectl if it's installed
 if command -v kubectl >/dev/null 2>&1; then
     
@@ -87,4 +86,3 @@ if command -v kubectl >/dev/null 2>&1; then
     }
     
 fi
-{{- end }}

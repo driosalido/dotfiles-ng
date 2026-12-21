@@ -36,6 +36,7 @@ packages:
     - {dnf: nodejs-npm, note: Builds nvim markdown-preview}
     - {dnf: gcc}
     - {dnf: make}
+    - {brew: kubecolor, note: Colorized kubectl (aliased as kubectl and k)}
     - {brew: kubernetes-cli, dnf: kubernetes-client, dnf_optional: true, note: "Fedora: name varies (kubernetesX.Y-client)"}
     # Zsh: prompt and plugins (no framework)
     - {brew: starship, dnf: starship, dnf_optional: true, note: "Fedora: dnf copr enable atim/starship"}

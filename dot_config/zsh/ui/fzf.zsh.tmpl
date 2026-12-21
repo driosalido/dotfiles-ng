@@ -49,13 +49,6 @@ export FZF_ALT_C_OPTS="
     --preview-window=right:50%:wrap
 "
 
-# Better history search
-export FZF_CTRL_R_OPTS="
-    --preview 'echo {}'
-    --preview-window=down:3:wrap
-    --bind 'ctrl-y:execute-silent(echo -n {2..} | ${__fzf_clip})+abort'
-"
-
 # Custom functions using fzf
 # Kill process
 fkill() {

@@ -39,15 +39,14 @@ if [ -n "$TF_FILES" ]; then
     fi
 fi
 
-# Check for Terragrunt files (.hcl in live/ directories)
+# Terragrunt HCL formatting: only in Terragrunt repos (other .hcl, e.g. Packer, are skipped)
 HCL_FILES=$(echo "$STAGED_FILES" | grep '\.hcl$' || true)
-if [ -n "$HCL_FILES" ]; then
+if [ -n "$HCL_FILES" ] && git ls-files | grep -qE '(^|/)(terragrunt|root)\.hcl$'; then
     if command -v terragrunt &> /dev/null; then
         echo "Checking Terragrunt HCL formatting..."
-        # Terragrunt 0.90+ uses "hcl fmt --check", older versions use "hclfmt --check"
-        if ! terragrunt hcl fmt --check > /dev/null 2>&1; then
-            echo "Error: Terragrunt HCL files not formatted"
-            echo "Run: terragrunt hcl fmt"
+        if ! tg_out=$(terragrunt hcl fmt --check 2>&1); then
+            echo "$tg_out"
+            echo "Error: Terragrunt HCL files not formatted. Run: terragrunt hcl fmt"
             exit 1
         fi
         echo "Terragrunt HCL format OK"

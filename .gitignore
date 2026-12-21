@@ -27,3 +27,7 @@ Thumbs.db
 
 # ~/.gitignore_global ignores ENV/ (case-insensitive on macOS) - keep zsh env modules
 !dot_config/zsh/env/
+
+# Local agent files (never published)
+CLAUDE.md
+.superpowers/

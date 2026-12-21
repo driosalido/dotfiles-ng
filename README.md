@@ -4,13 +4,13 @@ Personal dotfiles configuration managed with [chezmoi](https://chezmoi.io/). Cro
 
 ## Features
 
-- 🍎 **Cross-platform**: Works on macOS (Intel & Apple Silicon) and Linux
-- 🚀 **One-liner installation**: No prompts, just works with smart defaults
+- 🍎 **Cross-platform**: Works on macOS (Apple Silicon) and Fedora Linux
+- 🚀 **One-liner installation**: one question (machine profile), then smart defaults
 - 📁 **XDG compliant**: Follows XDG Base Directory Specification
 - 🎨 **Modern shell**: Modular zsh without a framework: Starship prompt, fzf-tab, autosuggestions, syntax highlighting
 - ⚡ **Fast startup**: ~0.1s (cached completions and Starship init, no framework)
 - 🛠 **Modern CLI tools**: fzf, zoxide, ripgrep, fd, bat, eza, delta, direnv, atuin
-- 🐈 **One theme everywhere**: Catppuccin Mocha in Orca, Starship, fzf, bat, delta, eza, k9s, lazygit, atuin and yazi
+- 🐈 **One theme everywhere**: Catppuccin Mocha in Orca, Starship, fzf, bat, delta, eza, lazygit, atuin and yazi
 - 🟢 **Node.js via fnm**: auto-switches version on `cd` (`.nvmrc` / `.node-version`)
 - 🔧 **Package management**: Automatic Homebrew installation with curated package list
 - 🔒 **Secrets**: Bitwarden + macOS Keychain + direnv, no plain-text secrets in `.envrc` files
@@ -175,9 +175,8 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply driosalido/dotfiles-ng
 - Press `→` (right arrow) to accept the full suggestion
 - Press `Ctrl+→` to accept just one word
 
-**FZF not working with Ctrl+R:**
-- Make sure you've restarted your terminal after installation
-- The interface should show a searchable history when you press Ctrl+R
+**History search (Ctrl+R) not working:**
+- Ctrl+R is atuin: restart the terminal after installation and check `atuin --version`
 
 **Completion missing for a newly installed tool:**
 - The completion dump rebuilds automatically when an `fpath` directory changes; to force it:
@@ -189,11 +188,8 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply driosalido/dotfiles-ng
 
 ## What's Next
 
-See [ROADMAP.md](ROADMAP.md). Highlights:
+- Fedora: install zsh and the tools without a dnf package (fnm, uv, lazygit, yazi, gitleaks)
 - Linux support for `keychain_env` secrets
-- SSH configuration with XDG compliance
-- Python environment setup
-- Additional modern CLI tools (lazygit, bottom, etc.)
 
 ## Contributing
 
