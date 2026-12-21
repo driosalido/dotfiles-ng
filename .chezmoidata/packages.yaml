@@ -3,8 +3,8 @@
 #   dnf_optional: true  → a missing dnf package only warns
 # Rule: command-line tools are welcome (Claude Code uses them too). GUI apps only when this
 # repo configures them; the rest are installed by hand.
-# Layers: base + the layer named like the profile (personal); work packages come from a
-# separate layer.
+# Layers: base + the layer named like the profile, if any (none today); work packages
+# come from a separate layer.
 packages:
   base:
     # Essentials
@@ -20,6 +20,9 @@ packages:
     - {brew: eza, dnf: eza, dnf_optional: true, note: "not packaged in every Fedora release"}
     - {brew: git-delta, dnf: git-delta}
     - {brew: tree}
+    - {brew: watch, note: "Fedora: part of procps-ng"}
+    - {brew: imagemagick, dnf: ImageMagick, note: Resize/convert images (handy for Claude Code)}
+    - {brew: shellcheck, dnf: ShellCheck, note: Lint shell scripts}
     # Development
     - {brew: neovim, dnf: neovim}
     - {brew: fzf, dnf: fzf}
@@ -47,6 +50,3 @@ packages:
     # macOS only
     - {cask: font-meslo-lg-nerd-font, note: Nerd Font for the Starship prompt}
     - {dnf: cascadia-code-nf-fonts}
-  personal:
-    - {brew: yt-dlp, dnf: yt-dlp}
-    - {brew: ffmpeg, dnf: ffmpeg-free, note: "full ffmpeg needs RPM Fusion"}

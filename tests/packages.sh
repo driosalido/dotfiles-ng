@@ -23,22 +23,20 @@ for prof in personal work; do
       req=$(sed -n '/^packages=(/,/^)/p' "$t/F")
       for n in ffmpeg; do grep -qx "    $n" <<<"$req" && { echo "FAIL $n obligatorio en Fedora ($prof)"; fail=1; }; done
     fi
-    pers=$(cat "$t/B" "$t/F" | grep -c 'yt-dlp')
-    if [ $prof = work ]; then [ "$pers" = 0 ] || { echo "FAIL yt-dlp en work/$os"; fail=1; }
-    else [ "$pers" -ge 1 ] || { echo "FAIL falta yt-dlp en personal/$os"; fail=1; }; fi
   done
 done
 # Binarios de terminal sí (también los usa Claude Code); apps con ventana solo si el repo trae su configuración
 bp=$(chezmoi execute-template --override-data '{"profile":"personal","is_macos":true,"is_linux":false}' < dot_config/homebrew/Brewfile.tmpl)
 bw=$(chezmoi execute-template --override-data '{"profile":"work","is_macos":true,"is_linux":false}' < dot_config/homebrew/Brewfile.tmpl)
 grep -q '^brew "kubernetes-cli"' <<<"$bw" || { echo "FAIL falta kubectl"; fail=1; }
-grep -q '^brew "yq"' <<<"$bw" || { echo "FAIL falta yq"; fail=1; }
+for x in yq imagemagick watch shellcheck; do grep -q "^brew \"$x\"" <<<"$bw" || { echo "FAIL falta $x"; fail=1; }; done
+[ "$bp" = "$bw" ] || { echo "FAIL el Brewfile difiere entre perfiles"; fail=1; }
 [ -n "$(grep '^cask' <<<"$bp$bw" | grep -v '^cask "font-')" ] && { echo "FAIL apps (cask) en el Brewfile público"; fail=1; }
 grep -qE '^cask "(orbstack|tailscale-app|google-chrome|brave-browser|slack|claude-code|orca)"' <<<"$bp" && { echo "FAIL apps sin configuración en el Brewfile"; fail=1; }
 [ -e run_once_install-claude-code.sh.tmpl ] && { echo "FAIL script de Claude Code"; fail=1; }
 grep -qwE "tmux|duti" .chezmoidata/packages.yaml && { echo "FAIL tmux/duti sigue en los datos"; fail=1; }
 # Retirados en la auditoría de paquetes
-for x in coreutils findutils gnu-sed gawk grep wget font-fira-code-nerd-font mas spotify curl htop ncdu watch difftastic git-absorb tlrc imagemagick visual-studio-code firefox chatgpt orbstack tailscale-app google-chrome brave-browser discord rectangle resilio-sync maccy; do
+for x in coreutils findutils gnu-sed gawk grep wget font-fira-code-nerd-font mas spotify curl htop ncdu difftastic git-absorb tlrc visual-studio-code firefox chatgpt orbstack tailscale-app google-chrome brave-browser discord rectangle resilio-sync maccy yt-dlp ffmpeg; do
   grep -qE "(brew|cask): $x[},]" .chezmoidata/packages.yaml && { echo "FAIL sigue $x"; fail=1; }; done
 # Ni configuración ni documentación de lo retirado
 git grep -qnE 'difft|DFT_|absorb|tldr|tmux|htop' -- dot_config README.md && { echo "FAIL quedan referencias a herramientas retiradas"; git grep -nE 'difft|DFT_|absorb|tldr|tmux|htop' -- dot_config README.md; fail=1; }
