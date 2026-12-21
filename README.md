@@ -96,7 +96,7 @@ the prompt is only asked once), then run `chezmoi init` and `chezmoi apply`.
 | `frameworks/` | `core.zsh`: `compinit`, key bindings, fzf-tab, autosuggestions, Starship, terminal title |
 | `env/` | exports and PATH (deduplicated), Node via fnm, LM Studio |
 | `ui/` | aliases, functions, fzf, zoxide, gcloud, kubectl |
-| `local/` | machine-specific overrides (not shared) |
+| `local/` | not managed by this repo: machine-specific `*.zsh` files and the private profile layer drop modules here |
 | `late/` | zsh-syntax-highlighting (must load after every widget) |
 
 Installers that append lines to `~/.zshrc` should have them moved into a module.
