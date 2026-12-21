@@ -61,7 +61,6 @@ packages:
     - {cask: font-fira-code-nerd-font}
     - {dnf: cascadia-code-nf-fonts}
     - {brew: mas, note: Mac App Store CLI}
-    - {brew: duti, note: Default apps for file types}
 
     # Apps on every Mac
     - {cask: orbstack, note: Docker and Linux VMs}

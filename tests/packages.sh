@@ -35,7 +35,7 @@ for prof in personal work; do
     grep -q "^$x" <<<"$b" || { echo "FAIL falta $x en $prof"; fail=1; }; done
   grep -qE '^(brew "tmux"|cask "slack"|cask "claude-code"|cask "orca")' <<<"$b" && { echo "FAIL tmux/slack/claude-code/orca en el Brewfile ($prof)"; fail=1; }
 done
-grep -q 'tmux' .chezmoidata/packages.yaml && { echo "FAIL tmux sigue en los datos"; fail=1; }
+grep -qwE "tmux|duti" .chezmoidata/packages.yaml && { echo "FAIL tmux/duti sigue en los datos"; fail=1; }
 # gcloud solo en la capa de trabajo
 grep -q gcloud .chezmoidata/packages.yaml && { echo "FAIL gcloud en los paquetes públicos"; fail=1; }
 [ -e dot_config/zsh/ui/gcloud.zsh.tmpl ] && { echo "FAIL módulo gcloud en el repo público"; fail=1; }
