@@ -8,7 +8,7 @@ command_timeout = 500
 
 # Right-hand items go on the first line via $fill, (right_format would
 # put them next to the prompt char instead).
-format = """$os$directory$git_branch$git_commit$git_state$git_status${custom.worktree}$fill$status$cmd_duration$jobs$direnv$python$nodejs$terraform$kubernetes${custom.gcloud_prod}$gcloud$aws$time$line_break$character"""
+format = """$os$hostname$directory$git_branch$git_commit$git_state$git_status${custom.worktree}$fill$status$cmd_duration$jobs$direnv$python$nodejs$terraform$kubernetes${custom.gcloud_prod}$gcloud$aws$time$line_break$character"""
 
 [fill]
 symbol = " "
@@ -21,6 +21,12 @@ style = "fg:text"
 Macos = " "
 Fedora = " "
 Linux = " "
+
+[hostname]                 # always; with an SSH mark when remote
+ssh_only = false
+ssh_symbol = "󰣀 "
+format = "[$ssh_symbol](bold fg:peach)[$hostname]($style) "
+style = "fg:overlay1"
 
 [directory]
 style = "bold fg:blue"

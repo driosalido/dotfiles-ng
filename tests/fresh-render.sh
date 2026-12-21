@@ -19,4 +19,10 @@ grep -q 'helper = !/usr/bin/gh auth git-credential' <<<"$gl" || { echo "FAIL hel
 tail -3 <<<"$g" | grep -q 'path = ~/.config/git/config.local' || { echo "FAIL falta include de config.local al final"; fail=1; }
 k=$(PATH=/usr/bin:/bin "$cz" execute-template < dot_config/zsh/ui/kubectl.zsh.tmpl)
 [ "$(wc -c <<<"$k")" -gt 1000 ] || { echo "FAIL kubectl.zsh vacío sin kubectl"; fail=1; }
+sc=$(mktemp); "$cz" execute-template < dot_config/starship.toml.tmpl > "$sc"
+h=$(STARSHIP_CONFIG="$sc" starship module hostname 2>/dev/null)
+grep -q "$(hostname | cut -d. -f1)" <<<"$h" || { echo "FAIL el prompt no muestra la máquina fuera de SSH"; fail=1; }
+hs=$(SSH_CONNECTION="1 2 3 4" STARSHIP_CONFIG="$sc" starship module hostname 2>/dev/null)
+grep -q '󰣀' <<<"$hs" || { echo "FAIL el prompt no marca las sesiones SSH"; fail=1; }
+rm -f "$sc"
 [ $fail = 0 ] && echo PASS; exit $fail
