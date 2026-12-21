@@ -13,7 +13,7 @@ source_if_exists() {
 load_zsh_modules() {
     local module_dir="$ZSH_CONFIG_DIR/$1"
     if [[ -d "$module_dir" ]]; then
-        for file in "$module_dir"/*.zsh; do
+        for file in "$module_dir"/*.zsh(N); do  # (N): an empty dir is fine
             [[ -r "$file" ]] && source "$file"
         done
     fi

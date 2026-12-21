@@ -2,7 +2,7 @@
 # Edit that file, not this one. Installed by run_onchange_install-packages on macOS.
 {{- if .is_macos }}
 {{- $layers := list "base" }}
-{{- if .is_personal }}{{ $layers = append $layers "personal" }}{{ end }}
+{{- if hasKey .packages .profile }}{{ $layers = append $layers .profile }}{{ end }}
 {{- range $layer := $layers }}
 
 # {{ $layer }}

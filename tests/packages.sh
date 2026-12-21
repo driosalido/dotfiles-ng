@@ -19,6 +19,9 @@ for prof in personal work; do
     else
       grep -qE '^(brew|cask) ' "$t/B" && { echo "FAIL Brewfile con paquetes en Linux ($prof)"; fail=1; }
       grep -q 'fd-find' "$t/F" || { echo "FAIL Fedora sin base ($prof)"; fail=1; }
+      # No están en los repos oficiales de Fedora: no pueden ser obligatorios (una sola transacción)
+      req=$(sed -n '/^packages=(/,/^)/p' "$t/F")
+      for n in ffmpeg; do grep -qx "    $n" <<<"$req" && { echo "FAIL $n obligatorio en Fedora ($prof)"; fail=1; }; done
     fi
     pers=$(grep -cE 'yt-dlp' "$t/B" "$t/F" | awk -F: '{s+=$2} END{print s}')
     if [ $prof = work ]; then [ "$pers" = 0 ] || { echo "FAIL paquetes personales en work/$os"; fail=1; }

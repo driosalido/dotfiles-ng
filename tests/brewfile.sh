@@ -9,6 +9,6 @@ for c in zoom microsoft-teams; do grep -q "cask \"$c\"" "$f" && { echo "FAIL sob
 [ "$(grep -c '^cask "slack"' "$out")" -le 1 ] || { echo "FAIL slack duplicado"; fail=1; }
 brew bundle list --file="$out" --all >/dev/null 2>&1 || { echo "FAIL brew bundle no lo entiende"; fail=1; }
 # Rama no personal: debe renderizar sin errores
-chezmoi execute-template --override-data '{"is_personal":false,"is_corporate":true}' < "$f" > /dev/null || { echo "FAIL render no-personal"; fail=1; }
+chezmoi execute-template --override-data '{"profile":"work","is_personal":false,"is_work":true}' < "$f" > /dev/null || { echo "FAIL render no-personal"; fail=1; }
 chezmoi execute-template --override-data '{"is_macos":false,"is_linux":true}' < "$f" | grep -q '^cask ' && { echo "FAIL cask en Linux"; fail=1; }
 /bin/rm -f "$out"; [ $fail = 0 ] && echo PASS; exit $fail

@@ -1,8 +1,9 @@
 # Packages for every machine, one entry per tool.
 #   brew / cask: Homebrew name (macOS)   dnf: Fedora name
 #   dnf_optional: true  → a missing dnf package only warns
-# Layers: base (every profile), personal (profile = personal).
-# The work layer comes from the private repo, not from here.
+# Layers: base (every machine) + the layer named like the machine profile, if it exists.
+# personal lives here. The private repo may add packages.work, and only that key:
+# lists are replaced, not merged, so redefining base or personal there would replace them.
 packages:
   base:
     # GNU tools (macOS ships old BSD versions)
@@ -23,7 +24,7 @@ packages:
     - {brew: ripgrep, dnf: ripgrep}
     - {brew: fd, dnf: fd-find}
     - {brew: bat, dnf: bat}
-    - {brew: eza, dnf: eza}
+    - {brew: eza, dnf: eza, dnf_optional: true, note: "not packaged in every Fedora release"}
     - {brew: git-delta, dnf: git-delta}
     - {brew: htop, dnf: htop}
     - {brew: ncdu, dnf: ncdu}
@@ -43,7 +44,7 @@ packages:
     - {dnf: nodejs-npm, note: Builds nvim markdown-preview}
     - {dnf: gcc}
     - {dnf: make}
-    - {dnf: kubernetes-client}
+    - {dnf: kubernetes-client, dnf_optional: true, note: "newer Fedora uses versioned kubernetesX.Y-client"}
     # Zsh: prompt and plugins (no framework)
     - {brew: starship, dnf: starship, dnf_optional: true, note: "Fedora: dnf copr enable atim/starship"}
     - {brew: zsh-autosuggestions, dnf: zsh-autosuggestions}
@@ -67,7 +68,7 @@ packages:
 
   personal:
     - {brew: yt-dlp, dnf: yt-dlp}
-    - {brew: ffmpeg, dnf: ffmpeg}
+    - {brew: ffmpeg, dnf: ffmpeg-free, note: "full ffmpeg needs RPM Fusion"}
     - {brew: imagemagick, dnf: ImageMagick}
     - {cask: visual-studio-code}
     - {cask: orbstack, note: Docker and Linux VMs}

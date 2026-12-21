@@ -10,7 +10,7 @@ if ! command -v dnf &> /dev/null; then
     exit 0
 fi
 {{- $layers := list "base" }}
-{{- if .is_personal }}{{ $layers = append $layers "personal" }}{{ end }}
+{{- if hasKey .packages .profile }}{{ $layers = append $layers .profile }}{{ end }}
 {{- $required := list }}
 {{- $optional := list }}
 {{- range $layer := $layers }}
