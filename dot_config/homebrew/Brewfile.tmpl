@@ -64,11 +64,9 @@ brew "ffmpeg"           # Media converter
 brew "imagemagick"      # Image manipulation
 {{- end }}
 
-{{- if .use_secrets }}
 # Security tools
 # Bitwarden CLI (bw). Local secrets: macOS Keychain (keychain-get/-set)
 brew "bitwarden-cli"
-{{- end }}
 
 # Platform-specific tools
 {{- if .is_macos }}

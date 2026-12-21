@@ -1,28 +1,19 @@
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "personal" "work") "personal" -}}
 [data]
     name = "David Riosalido"
     # Auto-detect email from git config, fallback to prompt
     email = "{{ or (env "GIT_AUTHOR_EMAIL") "driosalido@gmail.com" }}"
     
-    # Environment detection - default to personal, can be overridden
-    is_personal = {{ env "DOTFILES_PERSONAL" | default "true" }}
-    is_corporate = {{ if eq (env "DOTFILES_PERSONAL" | default "true") "true" }}false{{ else }}true{{ end }}
-    use_secrets = {{ env "DOTFILES_USE_SECRETS" | default "true" }}
+    # Machine profile, asked once by `chezmoi init` and kept in this machine's config.
+    # Without a TTY: chezmoi init --promptChoice "Machine profile=work"
+    profile = {{ $profile | quote }}
+    is_personal = {{ eq $profile "personal" }}
+    is_work = {{ eq $profile "work" }}
     
     # Platform detection
     is_macos = {{ if eq .chezmoi.os "darwin" }}true{{ else }}false{{ end }}
     is_linux = {{ if eq .chezmoi.os "linux" }}true{{ else }}false{{ end }}
     
-    # Tool detection
-    has_brew = {{ if lookPath "brew" }}true{{ else }}false{{ end }}
-    has_delta = {{ if lookPath "delta" }}true{{ else }}false{{ end }}
-    has_code = {{ if lookPath "code" }}true{{ else }}false{{ end }}
-    
-    # XDG directories
-    xdg_bin_home = "{{ .chezmoi.homeDir }}/.local/bin"
-    xdg_cache_home = "{{ .chezmoi.homeDir }}/.cache"
-    xdg_config_home = "{{ .chezmoi.homeDir }}/.config"
-    xdg_data_home = "{{ .chezmoi.homeDir }}/.local/share"
-    xdg_state_home = "{{ .chezmoi.homeDir }}/.local/state"
 
 [git]
     autoCommit = true

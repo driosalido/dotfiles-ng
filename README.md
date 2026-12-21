@@ -72,25 +72,17 @@ First run will:
 
 ## Customization
 
-The installation uses smart defaults:
-- **Email**: Auto-detected from your git config
-- **Environment**: Defaults to personal computer
-- **Secrets**: Enabled by default (Bitwarden CLI + macOS Keychain; 1Password is deprecated)
+`chezmoi init` asks once for the **machine profile** (`personal` or `work`) and keeps the
+answer in this machine's chezmoi config. Packages and settings follow it.
+- **Email**: from `GIT_AUTHOR_EMAIL`, else the default in `.chezmoi.toml.tmpl`
+- **Secrets**: Bitwarden CLI + macOS Keychain, always installed
 
-To customize, set environment variables before installation:
+Without a terminal (scripts, CI), answer the prompt on the command line:
 ```bash
-# For corporate environment
-export DOTFILES_PERSONAL=false
-
-# Disable secrets management
-export DOTFILES_USE_SECRETS=false
-
-# Override email
-export GIT_AUTHOR_EMAIL="work@company.com"
-
-# Then install
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply driosalido/dotfiles-ng
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice "Machine profile=work" driosalido/dotfiles-ng
 ```
+
+To change the profile later: `chezmoi init --promptChoice "Machine profile=personal"`, then `chezmoi apply`.
 
 ## Shell Layout
 
@@ -197,7 +189,6 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply driosalido/dotfiles-ng
 ## What's Next
 
 See [ROADMAP.md](ROADMAP.md). Highlights:
-- Corporate vs Personal environment detection
 - Linux support for `keychain_env` secrets
 - SSH configuration with XDG compliance
 - Python environment setup
