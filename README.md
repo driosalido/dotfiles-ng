@@ -49,7 +49,7 @@ chezmoi init --apply driosalido/dotfiles-ng
 
 First run will:
 1. 🍺 **Install Homebrew** (if not present) for package management
-2. 📦 **Install packages** declared in `.chezmoidata/packages.yaml` (base + profile layer): git, gh, fzf, zoxide, ripgrep, fd, bat, eza, delta, htop, neovim, tmux, direnv, fnm, bitwarden-cli, gcloud and more (on Fedora, packages come from `dnf`)
+2. 📦 **Install packages** declared in `.chezmoidata/packages.yaml` (base + profile layer): git, gh, fzf, zoxide, ripgrep, fd, bat, eza, delta, htop, neovim, tmux, direnv, fnm, bitwarden-cli and more (on Fedora, packages come from `dnf`)
 3. 🔤 **Install MesloLGS Nerd Font** for prompt icons and symbols
 4. 🏠 **Configure shell environment**:
    - Starship prompt (two lines, transient prompt, git/kube/gcloud context)
@@ -95,7 +95,7 @@ the prompt is only asked once), then run `chezmoi init` and `chezmoi apply`.
 | `config/` | completion styles, history, options, direnv |
 | `frameworks/` | `core.zsh`: `compinit`, key bindings, fzf-tab, autosuggestions, Starship, terminal title |
 | `env/` | exports and PATH (deduplicated), Node via fnm, LM Studio |
-| `ui/` | aliases, functions, fzf, zoxide, gcloud, kubectl |
+| `ui/` | aliases, functions, fzf, zoxide, kubectl |
 | `local/` | not managed by this repo: machine-specific `*.zsh` files and the private profile layer drop modules here |
 | `late/` | zsh-syntax-highlighting (must load after every widget) |
 

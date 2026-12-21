@@ -63,7 +63,6 @@ packages:
     - {dnf: cascadia-code-nf-fonts}
     - {brew: mas, note: Mac App Store CLI}
     - {brew: duti, note: Default apps for file types}
-    - {cask: gcloud-cli}
 
   personal:
     - {brew: yt-dlp, dnf: yt-dlp}

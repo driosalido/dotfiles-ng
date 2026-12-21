@@ -28,4 +28,7 @@ for prof in personal work; do
     else [ "$pers" -ge 1 ] || { echo "FAIL faltan paquetes personales en personal/$os"; fail=1; }; fi
   done
 done
+# gcloud solo en la capa de trabajo
+grep -q gcloud .chezmoidata/packages.yaml && { echo "FAIL gcloud en los paquetes públicos"; fail=1; }
+[ -e dot_config/zsh/ui/gcloud.zsh.tmpl ] && { echo "FAIL módulo gcloud en el repo público"; fail=1; }
 [ $fail = 0 ] && echo PASS; exit $fail
