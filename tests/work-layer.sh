@@ -1,6 +1,5 @@
 #!/bin/bash
-# Una capa de paquetes con el nombre del perfil (p. ej. packages.work desde el repo privado)
-# se suma a base sin que el repo público la conozca.
+# Mecanismo genérico: una capa de paquetes con el nombre del perfil se suma a base.
 cd "${1:-.}"; fail=0; c=$(mktemp -d)/c.toml
 printf '[data]\n    profile = "work"\n    is_personal = false\n    is_work = true\n[[data.packages.work]]\n    brew = "zzz-work-tool"\n    dnf = "zzz-work-tool"\n' > "$c"
 r() { chezmoi --config "$c" execute-template --override-data "$1" < "$2"; }

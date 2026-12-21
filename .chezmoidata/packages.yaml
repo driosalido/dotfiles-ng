@@ -2,8 +2,7 @@
 #   brew / cask: Homebrew name (macOS)   dnf: Fedora name
 #   dnf_optional: true  → a missing dnf package only warns
 # Layers: base (every machine) + the layer named like the machine profile, if it exists.
-# personal lives here. The private repo may add packages.work, and only that key:
-# lists are replaced, not merged, so redefining base or personal there would replace them.
+# Only personal lives here: work machines get their extra packages from a separate layer.
 packages:
   base:
     # GNU tools (macOS ships old BSD versions)
