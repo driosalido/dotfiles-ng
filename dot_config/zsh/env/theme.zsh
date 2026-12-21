@@ -16,6 +16,3 @@ export EZA_ICONS_AUTO=1
 # man pages rendered by bat (coloured, Catppuccin); `help <cmd>` does the same for --help
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANROFFOPT="-c"
-
-# difftastic (git dft / git dlog) on a dark background
-export DFT_BACKGROUND=dark

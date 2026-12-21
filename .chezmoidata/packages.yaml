@@ -7,7 +7,6 @@ packages:
   base:
     # Essentials
     - {brew: chezmoi, note: Dotfiles manager}
-    - {brew: curl, dnf: curl}
     - {brew: git, dnf: git}
     - {brew: gh, dnf: gh, note: GitHub CLI}
     - {brew: jq, dnf: jq}
@@ -18,10 +17,7 @@ packages:
     - {brew: bat, dnf: bat}
     - {brew: eza, dnf: eza, dnf_optional: true, note: "not packaged in every Fedora release"}
     - {brew: git-delta, dnf: git-delta}
-    - {brew: htop, dnf: htop}
-    - {brew: ncdu, dnf: ncdu}
     - {brew: tree}
-    - {brew: watch}
     # Development
     - {brew: neovim, dnf: neovim}
     - {brew: fzf, dnf: fzf}
@@ -43,10 +39,7 @@ packages:
     - {brew: zsh-completions}
     - {brew: fzf-tab, note: "Fedora: chezmoi external"}
     - {brew: atuin, dnf: atuin, dnf_optional: true, note: Shell history (Ctrl-R)}
-    - {brew: difftastic, dnf: difftastic, dnf_optional: true, note: git dft}
-    - {brew: git-absorb, dnf: git-absorb, dnf_optional: true}
     - {brew: yazi, note: File manager (y)}
-    - {brew: tlrc, dnf: tldr, dnf_optional: true, note: tldr pages}
     # Secrets: Bitwarden CLI; local cache in the macOS Keychain
     - {brew: bitwarden-cli}
     # macOS only
@@ -61,11 +54,7 @@ packages:
   personal:
     - {brew: yt-dlp, dnf: yt-dlp}
     - {brew: ffmpeg, dnf: ffmpeg-free, note: "full ffmpeg needs RPM Fusion"}
-    - {brew: imagemagick, dnf: ImageMagick}
-    - {cask: visual-studio-code}
-    - {cask: firefox}
     - {cask: discord}
     - {cask: rectangle, note: Window management}
-    - {cask: chatgpt}
     - {cask: resilio-sync}
     - {cask: maccy, note: Clipboard manager}

@@ -2,7 +2,7 @@
 # Prueba del Brewfile de la fase 1. Uso: test_brewfile.sh <source-dir>
 set -u; cd "$1"; f=dot_config/homebrew/Brewfile.tmpl; out=$(mktemp); fail=0
 chezmoi execute-template < "$f" > "$out" || { echo "FAIL render"; exit 1; }
-for p in lazygit gitleaks uv tree watch; do grep -q "^brew \"$p\"" "$out" || { echo "FAIL falta $p"; fail=1; }; done
+for p in lazygit gitleaks uv tree kubernetes-cli; do grep -q "^brew \"$p\"" "$out" || { echo "FAIL falta $p"; fail=1; }; done
 for p in shellcheck peco; do grep -q "^brew \"$p\"" "$out" && { echo "FAIL sobra $p"; fail=1; }; done
 grep -q 'is_corporate' "$f" && { echo "FAIL bloque is_corporate"; fail=1; }
 for c in zoom microsoft-teams; do grep -q "cask \"$c\"" "$f" && { echo "FAIL sobra $c"; fail=1; }; done
