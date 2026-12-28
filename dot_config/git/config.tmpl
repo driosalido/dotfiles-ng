@@ -55,7 +55,12 @@
 [credential "https://gist.github.com"]
     helper =
     helper = !{{ if .is_macos }}/opt/homebrew/bin/gh{{ else }}/usr/bin/gh{{ end }} auth git-credential
-
+{{ if eq .profile "personal" }}
+# Own repositories always go over SSH with this machine's key, even if cloned over HTTPS.
+# Other owners' repositories (Homebrew, plugins) keep using HTTPS.
+[url "git@github.com:driosalido/"]
+    insteadOf = https://github.com/driosalido/
+{{ end }}
 # Per-machine overrides (not managed; optional). Last, so it wins.
 [include]
     path = ~/.config/git/config.local

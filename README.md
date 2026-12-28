@@ -72,6 +72,8 @@ First run will:
 5. **AI agents** (optional): install Claude Code with its native installer
    (`curl -fsSL https://claude.ai/install.sh | bash`, it updates itself) and open it once,
    then `gh auth login` (no `gh auth setup-git`: the git config already uses gh for GitHub)
+   and, with the `personal` profile, add this machine's SSH key to GitHub (your own repositories
+   go over SSH there; `ssh-add` it first if its file name is not a default one),
    and clone your agents config repo; its `sync` reads this machine's
    profile (`personal` / `work` / `mixed`) to decide which skills go where.
 6. **Secrets** (optional): `bw login` and `secrets sync` (see [Secrets](#secrets))
