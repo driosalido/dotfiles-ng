@@ -6,6 +6,6 @@ s=$(chezmoi execute-template < "$f"); bash -n <<<"$s" || fail=1
 grep -q 'pre-push hash: [0-9a-f]\{64\}' <<<"$s" || { echo "FAIL sin hash de scripts/pre-push"; fail=1; }
 grep -q '\.git/hooks"$' <<<"$s" && grep -q 'hooks/pre-push"' <<<"$s" || { echo "FAIL no instala en .git/hooks"; fail=1; }
 grep -qx 'scripts/' .chezmoiignore || { echo "FAIL scripts/ no ignorado"; fail=1; }
-# no-personal.sh y run-all toman la lista del Llavero si no hay COMPANY
-grep -q 'dotfiles-blocklist' tests/run-all.sh || { echo "FAIL run-all no lee el Llavero"; fail=1; }
+# no-personal.sh y run-all toman la lista del mismo fichero que el hook si no hay COMPANY
+grep -q 'dotfiles/blocklist' tests/run-all.sh || { echo "FAIL run-all no lee la lista"; fail=1; }
 [ $fail = 0 ] && echo PASS; exit $fail

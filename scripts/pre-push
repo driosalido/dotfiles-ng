@@ -1,13 +1,12 @@
 #!/bin/bash
 # pre-push for this PUBLIC repo (installed into .git/hooks by chezmoi): block anything
-# personal or work-related. Blocklist: words separated by "|", from DOTFILES_BLOCKLIST
-# or the macOS Keychain item "dotfiles-blocklist":
-#   security add-generic-password -U -s dotfiles-blocklist -a "$USER" -w 'word1|word2'
+# personal or work-related. Blocklist: ~/.config/dotfiles/blocklist, one word
+# per line (installed by the private layer), or DOTFILES_BLOCKLIST ("word1|word2").
 set -u
 zero=0000000000000000000000000000000000000000
-block=${DOTFILES_BLOCKLIST:-$(security find-generic-password -s dotfiles-blocklist -w 2>/dev/null)}
+block=${DOTFILES_BLOCKLIST:-$(grep -v '^[[:space:]]*$' ~/.config/dotfiles/blocklist 2>/dev/null | paste -sd'|' -)}
 if [ -z "$block" ]; then
-    echo "✗ pre-push: no blocklist (Keychain item dotfiles-blocklist). Refusing to push." >&2
+    echo "✗ pre-push: no blocklist (~/.config/dotfiles/blocklist). Refusing to push." >&2
     exit 1
 fi
 status=0
